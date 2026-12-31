@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Ardia Translate",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "High-quality full-page and selection translation to English from the right-click menu.",
   "permissions": [
     "contextMenus",

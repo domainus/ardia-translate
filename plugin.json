@@ -2,7 +2,7 @@
   "manifest": 3,
   "id": "ardia-translate",
   "name": "Ardia Translate",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "High-quality full-page and selection translation into English right from the context menu. Supports Google Neural, DeepL, OpenAI/OpenRouter, Anthropic Claude, and local LLMs on macOS and Linux.",
   "main": "src/main.ts",
   "capabilities": {
