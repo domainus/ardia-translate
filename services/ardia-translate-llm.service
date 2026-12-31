@@ -1,0 +1,27 @@
+[Unit]
+Description=Ardia Local Translation SLM (llama-server HY-MT1.5-1.8B Q6_K Vulkan0 auto-sleep)
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/home/linuxbrew/.linuxbrew/bin/llama-server \
+  --model %h/.local/share/ardia-translate-llm/HY-MT1.5-1.8B-Q6_K.gguf \
+  --alias ardia-translate \
+  --host 127.0.0.1 \
+  --port 18435 \
+  --device Vulkan0 \
+  --n-gpu-layers 99 \
+  --ctx-size 4096 \
+  --parallel 4 \
+  --cache-ram 128 \
+  --slot-prompt-similarity 0.5 \
+  --flash-attn auto \
+  --sleep-idle-seconds 60 \
+  --no-webui
+ExecStartPost=%h/.local/share/ardia-translate-llm/warmup.sh
+Restart=on-failure
+RestartSec=3
+Nice=10
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,59 @@
+{
+  "manifest": 3,
+  "id": "ardia-translate",
+  "name": "Ardia Translate",
+  "version": "1.0.0",
+  "description": "High-quality full-page and selection translation into English right from the context menu. Supports Google Neural, DeepL, OpenAI/OpenRouter, Anthropic Claude, and local LLMs on macOS and Linux.",
+  "main": "src/main.ts",
+  "capabilities": {
+    "extensions": true,
+    "chrome": true,
+    "tabs": true,
+    "cdp": true,
+    "shortcuts": true
+  },
+  "contributes": {
+    "extensions": [
+      {
+        "name": "translate",
+        "path": "extension"
+      }
+    ],
+    "commands": [
+      {
+        "id": "ardia-translate.page",
+        "title": "Translate: Translate Page to English (Toggle)"
+      },
+      {
+        "id": "ardia-translate.selection",
+        "title": "Translate: Translate Selected Text to English"
+      },
+      {
+        "id": "ardia-translate.bilingual",
+        "title": "Translate: Translate Page (Bilingual Mode)"
+      },
+      {
+        "id": "ardia-translate.restore",
+        "title": "Translate: Restore Original Page"
+      }
+    ],
+    "shortcuts": [
+      {
+        "command": "ardia-translate.page",
+        "keys": "mod-alt-e"
+      },
+      {
+        "command": "ardia-translate.selection",
+        "keys": "mod-alt-w"
+      },
+      {
+        "command": "ardia-translate.bilingual",
+        "keys": "mod-alt-b"
+      },
+      {
+        "command": "ardia-translate.restore",
+        "keys": "mod-alt-o"
+      }
+    ]
+  }
+}

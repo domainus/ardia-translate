@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ardia Translate</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="header">
+        <div class="title-row">
+          <img src="icons/icon-48.png" alt="" class="logo" />
+          <div>
+            <h1>Ardia Translate</h1>
+            <p class="subtitle">Translate any page or selection to English</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="actions">
+        <button id="btn-translate" class="btn primary">Translate Page</button>
+        <button id="btn-bilingual" class="btn">Bilingual</button>
+        <button id="btn-restore" class="btn">Original</button>
+      </section>
+
+      <section class="section">
+        <label class="field-label" for="engine">Translation Engine</label>
+        <select id="engine" class="input">
+          <option value="google">Google Neural (Free, No Key)</option>
+          <option value="hymt">Local HY-MT 1.8B (On-Device SLM)</option>
+          <option value="deepl">DeepL API (Free / Pro)</option>
+          <option value="openai">OpenAI / OpenRouter / Custom LLM</option>
+          <option value="anthropic">Anthropic Claude</option>
+          <option value="local">Local General LLM (127.0.0.1:18434)</option>
+        </select>
+        <p id="engine-hint" class="hint"></p>
+      </section>
+
+      <section id="cfg-hymt" class="section hidden">
+        <label class="field-label" for="hymtUrl">HY-MT Server URL</label>
+        <input
+          id="hymtUrl"
+          type="url"
+          class="input"
+          placeholder="http://127.0.0.1:18435/v1/chat/completions"
+        />
+        <label class="field-label" for="hymtModel">Model Alias</label>
+        <input id="hymtModel" type="text" class="input" placeholder="ardia-translate" />
+      </section>
+
+      <section id="cfg-deepl" class="section hidden">
+        <label class="field-label" for="deeplApiKey">DeepL API Key</label>
+        <input
+          id="deeplApiKey"
+          type="password"
+          class="input"
+          placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx:fx"
+          autocomplete="off"
+        />
+      </section>
+
+      <section id="cfg-openai" class="section hidden">
+        <label class="field-label" for="openaiBaseUrl">API Base URL</label>
+        <input
+          id="openaiBaseUrl"
+          type="url"
+          class="input"
+          placeholder="https://api.openai.com/v1"
+        />
+        <label class="field-label" for="openaiModel">Model</label>
+        <input id="openaiModel" type="text" class="input" placeholder="gpt-4o-mini" />
+        <label class="field-label" for="openaiApiKey">API Key</label>
+        <input
+          id="openaiApiKey"
+          type="password"
+          class="input"
+          placeholder="sk-..."
+          autocomplete="off"
+        />
+      </section>
+
+      <section id="cfg-anthropic" class="section hidden">
+        <label class="field-label" for="anthropicModel">Claude Model</label>
+        <input
+          id="anthropicModel"
+          type="text"
+          class="input"
+          placeholder="claude-3-5-haiku-latest"
+        />
+        <label class="field-label" for="anthropicApiKey">Anthropic API Key</label>
+        <input
+          id="anthropicApiKey"
+          type="password"
+          class="input"
+          placeholder="sk-ant-..."
+          autocomplete="off"
+        />
+      </section>
+
+      <section id="cfg-local" class="section hidden">
+        <label class="field-label" for="localLlmUrl">Chat Completions URL</label>
+        <input
+          id="localLlmUrl"
+          type="url"
+          class="input"
+          placeholder="http://127.0.0.1:18434/v1/chat/completions"
+        />
+        <label class="field-label" for="localLlmModel">Model Alias</label>
+        <input id="localLlmModel" type="text" class="input" placeholder="ardia-tiny" />
+      </section>
+
+      <section class="section toggles">
+        <label class="toggle">
+          <input id="bilingualDefault" type="checkbox" />
+          <span>Use bilingual mode by default</span>
+        </label>
+        <label class="toggle">
+          <input id="autoTranslateDynamic" type="checkbox" />
+          <span>Auto-translate dynamic content on scroll</span>
+        </label>
+        <label class="toggle">
+          <input id="showSelectionButton" type="checkbox" />
+          <span>Show floating button when selecting text</span>
+        </label>
+      </section>
+
+      <footer class="footer">
+        <span id="status" class="status">Right-click any page or selection</span>
+        <button id="btn-clear-cache" class="link-btn">Clear cache</button>
+      </footer>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
